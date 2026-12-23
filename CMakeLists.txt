@@ -17,6 +17,7 @@ add_library(bankcore
   src/bank.cpp
   src/storage.cpp
   src/demo.cpp
+  src/cli.cpp
 )
 target_include_directories(bankcore PUBLIC include PRIVATE src)
 if(MSVC)
@@ -27,9 +28,12 @@ else()
   target_compile_options(bankcore PUBLIC -Wall -Wextra -Wpedantic)
 endif()
 
+add_executable(bank src/main.cpp)
+target_link_libraries(bank PRIVATE bankcore)
+
 include(CTest)
 if(BUILD_TESTING)
-  foreach(suite money customers accounts storage demo)
+  foreach(suite money customers accounts storage demo cli)
     add_executable(test_${suite} tests/test_${suite}.cpp)
     target_link_libraries(test_${suite} PRIVATE bankcore)
     add_test(NAME ${suite} COMMAND test_${suite})
