@@ -1,0 +1,13 @@
+# Build output
+build/
+cmake-build-*/
+
+# Runtime data created by the app
+bank_data.txt
+*.tmp
+statement_*.csv
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
