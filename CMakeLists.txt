@@ -28,6 +28,9 @@ else()
   target_compile_options(bankcore PUBLIC -Wall -Wextra -Wpedantic)
 endif()
 
+add_executable(bank src/main.cpp)
+target_link_libraries(bank PRIVATE bankcore)
+
 include(CTest)
 if(BUILD_TESTING)
   foreach(suite money customers accounts storage demo)
