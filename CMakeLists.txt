@@ -12,6 +12,7 @@ endif()
 # Everything except main() lives in a library so the tests can link against it.
 add_library(bankcore
   src/money.cpp
+  src/account.cpp
 )
 target_include_directories(bankcore PUBLIC include PRIVATE src)
 if(MSVC)
