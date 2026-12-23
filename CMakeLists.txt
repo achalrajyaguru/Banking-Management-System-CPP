@@ -28,7 +28,7 @@ endif()
 
 include(CTest)
 if(BUILD_TESTING)
-  foreach(suite money customers accounts)
+  foreach(suite money customers accounts storage)
     add_executable(test_${suite} tests/test_${suite}.cpp)
     target_link_libraries(test_${suite} PRIVATE bankcore)
     add_test(NAME ${suite} COMMAND test_${suite})
