@@ -44,9 +44,12 @@ void test_storage() {
 
     fs::path csv = temp_file("statement.csv");
     export_statement_csv(loaded, a, csv);
-    std::ifstream in(csv);
     std::stringstream content;
-    content << in.rdbuf();
+    {
+        // Close the file before removing it below; Windows won't delete open files.
+        std::ifstream in(csv);
+        content << in.rdbuf();
+    }
     CHECK(contains(content.str(), "Holder,Grace Tester"));
     CHECK(contains(content.str(), "TransferOut,12.34,37.66"));
 
