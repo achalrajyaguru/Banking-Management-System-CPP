@@ -13,6 +13,7 @@ endif()
 add_library(bankcore
   src/money.cpp
   src/account.cpp
+  src/validation.cpp
 )
 target_include_directories(bankcore PUBLIC include PRIVATE src)
 if(MSVC)
