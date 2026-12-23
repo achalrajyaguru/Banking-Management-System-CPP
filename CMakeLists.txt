@@ -12,6 +12,9 @@ endif()
 # Everything except main() lives in a library so the tests can link against it.
 add_library(bankcore
   src/money.cpp
+  src/account.cpp
+  src/validation.cpp
+  src/bank.cpp
 )
 target_include_directories(bankcore PUBLIC include PRIVATE src)
 if(MSVC)
@@ -24,7 +27,7 @@ endif()
 
 include(CTest)
 if(BUILD_TESTING)
-  foreach(suite money)
+  foreach(suite money customers accounts)
     add_executable(test_${suite} tests/test_${suite}.cpp)
     target_link_libraries(test_${suite} PRIVATE bankcore)
     add_test(NAME ${suite} COMMAND test_${suite})
