@@ -14,6 +14,7 @@ add_library(bankcore
   src/money.cpp
   src/account.cpp
   src/validation.cpp
+  src/bank.cpp
 )
 target_include_directories(bankcore PUBLIC include PRIVATE src)
 if(MSVC)
